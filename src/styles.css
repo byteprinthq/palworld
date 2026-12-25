@@ -1,0 +1,657 @@
+/* Your classes start with palx- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(palx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(palx);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.palx-page,
+.palx-ask {
+    --palx-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --palx-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+.light :is(.palx-page, .palx-ask) {
+    --palx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.palx-page :is(button, h2, h3, h4),
+[role='dialog']:has(.palx-ask) :is(button, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.palx-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.palx-page .palx-text,
+[role='dialog']:has(.palx-ask) .palx-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.palx-page,
+.palx-stack,
+.palx-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.palx-stack > * > * {
+    min-width: 0;
+}
+.palx-stack :is(.palx-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.palx-stack :is(.palx-list, .palx-items, .palx-presets, .palx-picks, .palx-order) + button,
+.palx-stack :is(.palx-list, .palx-presets) + form {
+    margin-top: 0.75rem;
+}
+.palx-two {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+.palx-two > * {
+    min-width: 0;
+}
+@media (min-width: 1100px) {
+    .palx-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.palx-part {
+    animation: palx-in 160ms ease-out;
+}
+@keyframes palx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.palx-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.palx-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--palx-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.palx-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.palx-tab:hover,
+.palx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.palx-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.palx-quiet {
+    color: var(--palx-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.palx-wrong {
+    color: var(--palx-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.palx-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.palx-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.palx-dot-good {
+    background: #3fb27f;
+}
+.palx-dot-warn {
+    background: #d99a2b;
+}
+.palx-dot-bad {
+    background: var(--destructive);
+}
+.palx-problem,
+.palx-bar,
+.palx-row,
+.palx-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.palx-bar > :is(input, div):first-child,
+.palx-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.palx-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.palx-grow > .palx-tag {
+    margin-inline-start: 0.75rem;
+}
+.palx-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.palx-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--palx-quiet);
+}
+.palx-number {
+    min-width: 1.75rem;
+    color: var(--palx-quiet);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.palx-small,
+.palx-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.palx-stack > .palx-small {
+    align-self: start;
+}
+.palx-small:hover:enabled,
+.palx-picks button:hover:enabled,
+.palx-presets button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.palx-small:active:enabled,
+.palx-picks button:active:enabled,
+.palx-presets button:active:enabled,
+.palx-plain:active:enabled {
+    transform: scale(0.97);
+}
+.palx-small:disabled,
+.palx-picks button:disabled,
+.palx-presets button:disabled,
+.palx-plain:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.palx-picks button[aria-pressed='true'],
+.palx-presets button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.palx-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.palx-plain {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--palx-quiet);
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.palx-plain:hover:enabled {
+    color: var(--foreground);
+}
+.palx-plain svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Choices as cards: presets and the parts of the world */
+.palx-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: 0.75rem;
+}
+.palx-presets button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+
+/* Lists */
+.palx-list li,
+.palx-order li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.palx-list li:first-child,
+.palx-order li:first-child,
+.palx-items li:first-child {
+    border-top: 0;
+}
+.palx-list .palx-dot {
+    margin: 0;
+}
+.palx-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.palx-order li {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+}
+.palx-items li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.palx-head .palx-grow {
+    display: flex;
+    flex-direction: column;
+}
+.palx-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.palx-list strong {
+    font-weight: 600;
+}
+.palx-was {
+    font-size: 0.875rem;
+    color: var(--palx-quiet);
+}
+.palx-level {
+    min-width: 9rem;
+}
+.palx-diff h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+.palx-diff p {
+    overflow-wrap: anywhere;
+}
+
+/* The overview: four facts in a row, two on a phone */
+.palx-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    overflow: hidden;
+}
+.palx-facts > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+.palx-facts dt {
+    color: var(--palx-quiet);
+    font-size: 0.875rem;
+}
+.palx-facts dd {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sandbox form */
+.palx-group {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.palx-group h3 button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.palx-fields {
+    padding-inline: 1.25rem;
+    animation: palx-in 160ms ease-out;
+}
+.palx-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .palx-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.palx-about {
+    min-width: 0;
+}
+.palx-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.palx-control {
+    min-width: 0;
+}
+.palx-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.palx-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.palx-save > span:first-child {
+    margin-inline-end: auto;
+}
+.palx-code,
+.palx-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.palx-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .palx-page *,
+    .palx-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.palx-page button,
+.palx-ask button {
+    min-height: 2.5rem;
+}
+.palx-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.palx-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.palx-rows > li:first-child {
+    border-top: 0;
+}
+.palx-row > .palx-dot {
+    margin: 0;
+}
+.palx-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.palx-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.palx-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.palx-line > label {
+    font-weight: 500;
+}
+.palx-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.palx-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.palx-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+.palx-colour {
+    height: 2.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    cursor: pointer;
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.palx-stack :is(.palx-row, .palx-rows, .palx-facts, .palx-bar, .palx-line, .palx-moving) + :not(.palx-ask > *, .palx-stack > *, .palx-rows > *, .palx-row > *, .palx-grow > *) {
+    margin-top: 0.75rem;
+}
+.palx-title > .palx-tag {
+    margin-inline-start: 0.75rem;
+}
+.palx-line > .palx-quiet {
+    margin-top: 0;
+}
+.palx-short {
+    max-width: 26rem;
+}
+.palx-line > button {
+    align-self: flex-start;
+}
+.palx-row .palx-quiet:not(:has(bdi))::first-letter {
+    text-transform: uppercase;
+}
+.palx-quiet:empty {
+    display: none;
+}
+
+/* What is being done right now, above the tabs' content */
+.palx-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.palx-now > .palx-dot {
+    margin: 0;
+}
+.palx-pairs {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    margin-block: 0.5rem;
+}
+.palx-pairs dt {
+    color: var(--palx-quiet);
+    font-size: 0.875rem;
+}
+.palx-pairs dd {
+    overflow-wrap: anywhere;
+}
+.palx-small[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.palx-area {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.palx-how {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+    font-size: 0.9375rem;
+}
+.palx-time {
+    display: flex;
+    gap: 0.5rem;
+}
+.palx-chart {
+    margin-block: 0.75rem;
+}
+.palx-chart svg {
+    display: block;
+    width: 100%;
+    height: 7.5rem;
+    border-block-end: 1px solid var(--border);
+}
+.palx-chart path,
+.palx-chart line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+.palx-chart line {
+    stroke: #d99a2b;
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+}
+.palx-chart .palx-chart-limit {
+    stroke: var(--destructive);
+}
+.palx-chart figcaption {
+    /* The curve runs from left to right in every language, so its times do too. */
+    direction: ltr;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.375rem;
+    color: var(--palx-quiet);
+    font-size: 0.8125rem;
+}
+.palx-ask > button {
+    align-self: start;
+}
+
+.palx-page button + .palx-quiet {
+    margin-block-start: 0.75rem;
+}
+.palx-small {
+    flex: none;
+    white-space: nowrap;
+}
+.palx-page p + .palx-ask {
+    margin-top: 0.75rem;
+}
+.palx-part .palx-line {
+    max-width: 32rem;
+}
+.palx-chart figcaption > * {
+    unicode-bidi: plaintext;
+}

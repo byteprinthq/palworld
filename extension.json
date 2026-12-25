@@ -1,0 +1,20 @@
+{
+  "id": "palworld",
+  "name": "Palworld",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Palworld server needs in one place: every setting as a form, players and bans, worlds with a way back, a watch on memory, planned restarts, weekend events and updates.",
+  "provider": "Palworld\\PalworldProvider",
+  "autoload": { "Palworld\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "palx",
+    "screens": [
+      { "id": "main", "area": "server", "path": "palworld", "permission": ["ext.palworld.view"], "nav": { "label": "Palworld", "icon": "paw-print", "order": 46 }, "when": { "runtime": true } }
+    ]
+  }
+}

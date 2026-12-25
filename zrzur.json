@@ -1,0 +1,10 @@
+{
+    "version": 1,
+    "kinds": [
+        {"id": "restart_coming", "group": "servers", "for": ["person", "event"], "on": true, "mail": false},
+        {"id": "restart_failed", "group": "servers", "for": ["person", "event"], "on": true, "mail": false},
+        {"id": "memory_high", "group": "servers", "for": ["person", "event"], "on": true, "mail": false},
+        {"id": "event_begun", "group": "servers", "for": ["event"], "on": true, "mail": false},
+        {"id": "event_ended", "group": "servers", "for": ["event"], "on": true, "mail": false}
+    ]
+}

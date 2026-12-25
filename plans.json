@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "games": ["palworld"],
+  "tab": "overview",
+  "closing": "stays",
+  "limits": {
+    "copies": { "type": "number", "min": 0, "max": 100, "default": 0, "unit": "", "none": 0 },
+    "events": { "type": "switch", "default": true },
+    "mods": { "type": "switch", "default": true }
+  }
+}
