@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Palworld;
 
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -12,7 +13,7 @@ use Pterodactyl\Models\Server;
 use Throwable;
 
 /** Once a minute for each server that is looked after: who is there, how much memory it takes, whether a restart is due. */
-final class Look implements ShouldQueue
+final class Look implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable;
 
@@ -22,7 +23,15 @@ final class Look implements ShouldQueue
 
     public string $queue = 'standard';
 
+    /** One per server in the queue: a queue that is behind does not fill up with the same question. */
+    public int $uniqueFor = 120;
+
     public function __construct(private readonly int $server) {}
+
+    public function uniqueId(): string
+    {
+        return (string) $this->server;
+    }
 
     public function handle(): void
     {
@@ -44,8 +53,13 @@ final class Look implements ShouldQueue
 
                 return;
             }
-            self::one($plan, $server);
+            if (! Round::leftOut($server->node_id)) {
+                self::one($plan, $server);
+            }
         } catch (Throwable $problem) {
+            if (isset($server) && Round::noAnswer($problem)) {
+                Round::leaveOut($server->node_id);
+            }
             // A node that is away is not a fault of this extension.
             logger()->info('palworld: a server could not be looked at', ['server' => $this->server, 'problem' => $problem->getMessage()]);
         } finally {

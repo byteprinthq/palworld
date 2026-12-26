@@ -13,7 +13,7 @@
     --palx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
 }
 .palx-page :is(button, h2, h3, h4),
-[role='dialog']:has(.palx-ask) :is(button, h2, h3, h4) {
+[role='dialog'][data-palworld] :is(button, h2, h3, h4) {
     letter-spacing: normal;
     text-transform: none;
 }
@@ -21,7 +21,7 @@
     background: none;
 }
 .palx-page .palx-text,
-[role='dialog']:has(.palx-ask) .palx-text {
+[role='dialog'][data-palworld] .palx-text {
     border-color: var(--border);
     background: none;
     color: var(--foreground);
@@ -541,7 +541,7 @@
 .palx-line > button {
     align-self: flex-start;
 }
-.palx-row .palx-quiet:not(:has(bdi))::first-letter {
+.palx-row .palx-quiet.palx-cap::first-letter {
     text-transform: uppercase;
 }
 .palx-quiet:empty {

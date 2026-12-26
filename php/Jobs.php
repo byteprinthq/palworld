@@ -119,13 +119,27 @@ final class Jobs
     }
 
     /** Every minute: starts what is due, and carries on a job whose step got lost when the worker was restarted. */
-    public static function tick(): void
+    /** Asked before anything runs: is something due, or did a piece of work lose its worker? */
+    public static function waits(): bool
     {
-        foreach (Job::query()->where('status', 'waiting')->where('due_at', '<=', now())->get() as $job) {
+        return (bool) rescue(fn (): bool => Job::query()->where('status', 'waiting')->where('due_at', '<=', now())->exists()
+            || Job::query()->where('status', 'running')->where('updated_at', '<', now()->subMinutes(3))->exists(), false, false);
+    }
+
+    /** In the queue. After $until no further node is asked: what is left is due all the same the next minute. */
+    public static function tick(float $until = INF): void
+    {
+        foreach (Job::query()->where('status', 'waiting')->where('due_at', '<=', now())->orderBy('due_at')->get() as $job) {
+            if (microtime(true) > $until) {
+                break;
+            }
             $server = $job->server();
             if ($server === null) {
                 $job->delete();
 
+                continue;
+            }
+            if (Round::leftOut($server->node_id)) {
                 continue;
             }
             try {
@@ -143,6 +157,7 @@ final class Jobs
                         $state = (new Console($server))->state();
                     } catch (\Throwable $problem) {
                         report($problem);
+                        Round::noAnswer($problem) && Round::leaveOut($server->node_id);
                         Steps::later($job, $server, 'node');
 
                         return;

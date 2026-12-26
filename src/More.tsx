@@ -6,6 +6,7 @@ import { Chart } from './Chart';
 import { Field, useNames, wrong } from './Settings';
 import { Ask, Dot, Line, Name, Pending, Picks, Quiet, Row, Small } from './ui';
 import { ago, exactly, gigabytes, listed, useWords } from './words';
+import { mark } from './mark';
 
 export function More() {
     const settings = useServerPermission('ext.palworld.settings');
@@ -136,7 +137,7 @@ function Restarts({ data }: { data: Data }) {
         <Card title={t('plan.title')}>
             {data.note && <p role='alert' className='palx-wrong'>{t(`stops.${data.note}`)}</p>}
             {data.next && <p>{t('overview.next', { time: exactly(new Date(data.next * 1000).toISOString(), locale) })}</p>}
-            <div className='palx-ask'>
+            <div ref={mark} className='palx-ask'>
                 <Switch checked={on} onChange={setOn} label={t('plan.on')} />
                 {on && (
                     <>
@@ -186,7 +187,7 @@ function Watch({ data }: { data: Data }) {
         <Card title={t('memory.title')}>
             <Quiet>{t('memory.about')}</Quiet>
             <Chart samples={data.samples} memory={old} limit={data.limit} />
-            <div className='palx-ask'>
+            <div ref={mark} className='palx-ask'>
                 <Switch checked={on} onChange={setOn} label={t('memory.on')} />
                 {on && (
                     <>

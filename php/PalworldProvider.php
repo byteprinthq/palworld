@@ -44,7 +44,8 @@ final class PalworldProvider extends ExtensionProvider
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['fits' => $user->can('ext.palworld.view', $server) && Place::fits($server)]);
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Watch::tick(...))->everyMinute()->name('palworld:watch')->withoutOverlapping(5);
+            // Only when there is something: a panel that does not use it runs nothing.
+            $schedule->call(Watch::tick(...))->everyMinute()->name('palworld:watch')->withoutOverlapping(5)->when(Watch::waits(...));
         });
         // The panel deletes our files before it says "removed": what clears up must need none of our classes.
         Event::listen(static function (ExtensionRemoved $event): void {
